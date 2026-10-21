@@ -28,3 +28,39 @@ model User {
     profileImage String @default("/images/default-profile.png") //optional profile image URL
     //gender, emailVerified, phoneVerified
 }
+
+enum ProductStatus {
+    ACTIVE
+    INACTIVE
+    DELETED
+}
+
+model Product {
+
+    id String @id @default(uuid())
+    sku String @unique //unique product identifier
+    name String
+    altNames String[] @default([]) //optional alternative name
+    description String //optional product description
+    stock Int @default(0) //product stock quantity
+    status ProductStatus @default(ACTIVE) //ACTIVE / Inactive /Deleted
+    price Float //product price
+    compareAt Float? //optional compare at price
+    brand String?
+    model String?
+    media Media[] //relation to Media
+}
+
+enum MediaType {
+    IMAGE
+    VIDEO
+}
+
+model Media {
+  
+    id String @id @default(uuid())
+    url String //media URL
+    type MediaType //media type (image, video, etc.)
+    productId String //foreign key to Product
+    product Product @relation(fields: [productId], references: [id]) //relation to Product //Constraint: productId must reference an existing Product id
+}

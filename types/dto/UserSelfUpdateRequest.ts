@@ -1,6 +1,6 @@
 import z from "zod";
 
-export const UserSelfUpdateRequestSchema = z.object(
+const UserSelfUpdateRequestSchema = z.object(
     {
         id : z.never().optional(),
         email : z.email().optional(),
@@ -14,3 +14,8 @@ export const UserSelfUpdateRequestSchema = z.object(
         privileged : z.never().optional()
     } 
 )
+
+export type UserSelfUpdateRequest = z.infer<typeof UserSelfUpdateRequestSchema>;
+
+export {UserSelfUpdateRequestSchema}
+
