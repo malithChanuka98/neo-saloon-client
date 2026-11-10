@@ -3,6 +3,7 @@ import { compare } from "bcryptjs";
 import { NextRequest, NextResponse } from "next/server";
 import * as jose from "jose";
 
+
 export async function POST(request: NextRequest) { // Handle the POST request
 
    const body = await request.json(); // Parse the request body as JSON
