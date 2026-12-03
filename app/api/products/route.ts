@@ -246,7 +246,7 @@ export async function PUT(request : NextRequest){
 
         if(existingProduct == null){
             return NextResponse.json({message : "Product not found"} , {status : 404})
-        } 
+        }
 
         if(existingProduct.status == ProductStatus.DELETED){
             return NextResponse.json({message : "Product not found"} , {status : 400})
