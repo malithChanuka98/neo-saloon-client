@@ -187,7 +187,7 @@ enum ServiceCategory{
 enum ServiceStatus{
   ACTIVE
   INACTIVE
-  DISCONTINUED
+  DELETED
 }
 model Service{
   id String @id @default(uuid())

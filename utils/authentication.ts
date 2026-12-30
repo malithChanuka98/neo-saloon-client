@@ -41,6 +41,12 @@ export async function isPrivileged(request: NextRequest, privilege: string) : Pr
 
     }
 
+    if (user.privileges.includes("*")) {
+
+        return true; // If the user has all privileges, they are privileged
+        
+    }
+
     if (user.privileges.includes(privilege)) {
 
         return true; // If the user has the required privilege, they are privileged
